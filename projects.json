@@ -17,8 +17,8 @@
         "on-git": true,
         "is_deployed": true,
         "git_url": "https://github.com/RohitSingh-04/rsos-onclite",
-        "deployement_url": "https://rohiyaa.pythonanywhere.com/about/devinfo/",
-        "icon_url": "",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/crispy-waffle/blob/main/assets/img/rsos-logo.png",
         "is_archived": false
     },
     {
