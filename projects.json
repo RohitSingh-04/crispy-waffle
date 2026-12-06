@@ -1,0 +1,200 @@
+[
+    {
+        "id": 1,
+        "project-name": "K.A.A.L.U",
+        "desc": "An autonomous multi-agent orchestration ecosystem connecting Windows desktop, Chrome, and Android devices. Features ReAct LLM planning, local system automation, ADB phone control & DPAPI encrypted unlock, CareerForge AI resume tracking, and real-time Piper neural TTS voice synthesis.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/K.A.A.L.U",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/K.A.A.L.U/blob/main/icons/KAALU.webp",
+        "is_archived": false
+    },
+    {
+        "id": 2,
+        "project-name": "rsos-onclite",
+        "desc": "Pre-rooted, self-provisioning LineageOS-based Android 12 firmware for Xiaomi Redmi Y3 (onclite) with zero-touch Magisk setup, custom system apps, and OrangeFox Recovery.",
+        "on-git": true,
+        "is_deployed": true,
+        "git_url": "https://github.com/RohitSingh-04/rsos-onclite",
+        "deployement_url": "https://rohiyaa.pythonanywhere.com/about/devinfo/",
+        "icon_url": "",
+        "is_archived": false
+    },
+    {
+        "id": 3,
+        "project-name": "SSH-Manager",
+        "desc": "Android root utility in Java for controlling OpenSSH inside Termux—handles sshd lifecycle, password/key auth, IP/port/host discovery, and one-tap SSH connect commands.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/SSH-Manager",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/SSH-Manager/blob/Main/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+        "is_archived": false
+    },
+    {
+        "id": 4,
+        "project-name": "RSOS-Updater",
+        "desc": "Native Java Android application directory & updater for RSOS with HTTP Range resumable downloads, APK signature verification, system/user PackageInstaller support, and 20-day WorkManager update checks.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/RSOS-Updater",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/RSOS-Updater/blob/main/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp?raw=true",
+        "is_archived": false
+    },
+    {
+        "id": 5,
+        "project-name": "Browser",
+        "desc": "Dual-profile Flutter & Android Kotlin browser with tab groups, download notifications, Google Drive download support, and a passcode-gated VPN Vault.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Browser",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/Browser/blob/master/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+        "is_archived": false
+    },
+    {
+        "id": 6,
+        "project-name": "Magisk-Installer",
+        "desc": "RSOS-Utility: Android Service for listening Boot and install the Magisk appropriate version for onclite Device",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Magisk-Installer",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=P2AnGyiJxMpp&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 7,
+        "project-name": "Milk-Khata",
+        "desc": "smart utility Android application designed to automate the tracking of daily milk deliveries. It uses an optimized image-processing pipeline and Google ML Kit to extract data from physical receipts, applies smart mathematical fallbacks for OCR errors, and provides dynamic visual analytics using MPAndroidChart",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Milk-Khata",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/Milk-Khata/blob/main/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+        "is_archived": false
+    },
+    {
+        "id": 8,
+        "project-name": "AI-Resume-Builder",
+        "desc": "An AI-powered resume generator that transforms your skills, experience, and career goals into professional, ATS-friendly resumes. Generate, customize, and refine resumes with AI to create compelling, job-ready profiles.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/AI-Resume-Builder",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=121324&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 9,
+        "project-name": "Reverse-Engineer-Vibe-Coding",
+        "desc": "A collection of reverse-engineered applications rebuild and analyzed using Google Antigravity - Gemini Flash 3.8",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Reverse-Engineer-Vibe-Coding",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=8DBS89APrKzN&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 10,
+        "project-name": "AML_OSDD_Helper",
+        "desc": "a tool build to make the OSDD faster for AML usecases",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/AML_OSDD_Helper",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=X5WJzmO1TlWt&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 11,
+        "project-name": "Spoofer",
+        "desc": "A stealthy screen capture tool featuring a scroll-triggered Python client and a FastAPI backend for dynamic image storage and retrieval.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Spoofer",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=43157&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 12,
+        "project-name": "Content-Creator-AI",
+        "desc": "",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Content-Creator-AI",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=XnsQJWiCOaJw&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 13,
+        "project-name": "Musivan",
+        "desc": "Music Streaming Application",
+        "on-git": true,
+        "is_deployed": true,
+        "git_url": "https://github.com/RohitSingh-04/Musivan-Frontend",
+        "deployement_url": "https://musivan-frontend.vercel.app",
+        "icon_url": "https://img.icons8.com/?size=100&id=Nu7yRHhhCwli&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 14,
+        "project-name": "PreAnalysis-Automation",
+        "desc": "",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/PreAnalysis-Automation",
+        "deployement_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/PreAnalysis-Automation/blob/main/favicon/favicon_ico.ico",
+        "is_archived": false
+    },
+    {
+        "id": 15,
+        "project-name": "GEU-LMS-Automation",
+        "desc": "a Chrome Extension which helps to play videos without interruptions and carry on making notes.",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/GEU-LMS-Automation",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=6mBHe1s6bXRN&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 16,
+        "project-name": "FindMyClass",
+        "desc": "",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/FindMyClass",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=KPmthqkeTgDN&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 17,
+        "project-name": "PortfolioBuilder",
+        "desc": "",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/PortfolioBuilder",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=12053&format=png&color=000000",
+        "is_archived": false
+    },
+    {
+        "id": 18,
+        "project-name": "Grocery_Management",
+        "desc": "",
+        "on-git": true,
+        "is_deployed": false,
+        "git_url": "https://github.com/RohitSingh-04/Grocery_Management",
+        "deployement_url": "",
+        "icon_url": "https://img.icons8.com/?size=100&id=12898&format=png&color=000000",
+        "is_archived": false
+    }
+]

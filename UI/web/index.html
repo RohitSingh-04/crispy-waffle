@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Project Manager</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand-group">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="app-title">Portfolio Project Manager</h1>
+                        <p id="json-path-label" class="app-subtitle">Loading local JSON store...</p>
+                    </div>
+                </div>
+                <div class="topbar-meta">
+                    <span id="project-count-pill" class="count-pill">0 Projects</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="toolbar" aria-label="Project Actions">
+                <div class="toolbar-left">
+                    <button id="add-project-btn" class="btn btn-primary" type="button">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Add Project</span>
+                    </button>
+
+                    <button id="open-github-btn" class="btn btn-secondary" type="button">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <span>Import from GitHub</span>
+                    </button>
+
+                    <button id="delete-selected-btn" class="btn btn-danger-soft" type="button" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <span id="delete-selected-label">Delete Selected (0)</span>
+                    </button>
+
+                    <button id="delete-all-btn" class="btn btn-danger" type="button" disabled>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        <span>Delete All</span>
+                    </button>
+                </div>
+
+                <div class="toolbar-right">
+                    <button id="refresh-btn" class="btn btn-secondary" type="button" title="Reload projects.json">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="filter-bar" aria-label="Search and Filter">
+                <div class="search-field">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input id="search-input" type="search" placeholder="Search projects by name, description, or URL..." autocomplete="off" />
+                </div>
+
+                <div class="filter-controls">
+                    <span id="reorder-hint" class="reorder-hint">Drag cards to reorder</span>
+
+                    <div class="select-wrap">
+                        <select id="filter-select" aria-label="Filter projects">
+                            <option value="all">All Projects</option>
+                            <option value="active">Active (Unarchived)</option>
+                            <option value="on-git">On GitHub</option>
+                            <option value="deployed">Deployed Live</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+
+                    <label class="checkbox-label select-all-wrap">
+                        <input id="select-all-checkbox" type="checkbox" />
+                        <span class="checkbox-box" aria-hidden="true"></span>
+                        <span>Select All</span>
+                    </label>
+                </div>
+            </section>
+
+            <section id="cards-grid" class="cards-grid" aria-live="polite"></section>
+        </main>
+    </div>
+
+    <!-- Add / Edit Project Modal -->
+    <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+        <div class="modal-card modal-md">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <h2 id="project-modal-title">Add Project</h2>
+                    <span id="edit-id-badge" class="id-badge hidden"></span>
+                </div>
+                <button class="icon-btn" type="button" data-close-modal="project-modal" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <form id="project-form" class="modal-body" novalidate>
+                <div id="project-form-error" class="alert-error hidden"></div>
+
+                <div class="field">
+                    <label for="f-name">Project Name <span class="req">*</span></label>
+                    <input id="f-name" type="text" required placeholder="e.g. Musivan Platform" />
+                </div>
+
+                <div class="field">
+                    <label for="f-desc">Description</label>
+                    <textarea id="f-desc" rows="3" placeholder="Brief summary of the project..."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label class="checkbox-label">
+                        <input id="f-on-git" type="checkbox" />
+                        <span class="checkbox-box" aria-hidden="true"></span>
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <span>Hosted on GitHub (on-git)</span>
+                    </label>
+                    <input id="f-git-url" type="url" placeholder="https://github.com/username/repo" />
+                </div>
+
+                <div class="field-group">
+                    <label class="checkbox-label">
+                        <input id="f-is-deployed" type="checkbox" />
+                        <span class="checkbox-box" aria-hidden="true"></span>
+                        <svg class="inline-icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <span>Deployed Live (is_deployed)</span>
+                    </label>
+                    <input id="f-deploy-url" type="url" placeholder="https://example.com" />
+                </div>
+
+                <div class="field">
+                    <label for="f-icon-url">Icon URL (optional)</label>
+                    <input id="f-icon-url" type="url" placeholder="https://example.com/icon.png" />
+                </div>
+
+                <label class="checkbox-label">
+                    <input id="f-is-archived" type="checkbox" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Archived (hide from portfolio page)</span>
+                </label>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-close-modal="project-modal">Cancel</button>
+                    <button id="project-save-btn" class="btn btn-primary" type="submit">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- GitHub Import Modal -->
+    <div id="github-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="github-modal-title">
+        <div class="modal-card modal-xl">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <h2 id="github-modal-title">Import Projects from GitHub</h2>
+                </div>
+                <button class="icon-btn" type="button" data-close-modal="github-modal" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="modal-body gh-body">
+                <form id="gh-fetch-form" class="gh-fetch-bar">
+                    <input id="gh-target-input" type="text" value="RohitSingh-04" placeholder="GitHub username or repo URL" required />
+                    <input id="gh-token-input" type="password" placeholder="Optional PAT token" />
+                    <label class="checkbox-label">
+                        <input id="gh-forks-checkbox" type="checkbox" />
+                        <span class="checkbox-box" aria-hidden="true"></span>
+                        <span>Forks</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input id="gh-hide-existing-checkbox" type="checkbox" />
+                        <span class="checkbox-box" aria-hidden="true"></span>
+                        <span>Hide Already Added</span>
+                    </label>
+                    <button id="gh-fetch-btn" class="btn btn-primary" type="submit">Fetch Repos</button>
+                </form>
+
+                <div id="gh-status-line" class="gh-status">Enter a GitHub username or repository URL and click Fetch Repos.</div>
+                <div id="gh-error-banner" class="alert-error hidden"></div>
+
+                <div class="gh-split">
+                    <div class="gh-list-pane">
+                        <div class="gh-list-actions">
+                            <button id="gh-keep-all-new-btn" class="btn btn-sm btn-secondary" type="button">Keep All New</button>
+                            <button id="gh-clear-all-btn" class="btn btn-sm btn-secondary" type="button">Clear All</button>
+                        </div>
+                        <div id="gh-repo-list" class="gh-repo-list">
+                            <div class="gh-empty">No repositories loaded yet.</div>
+                        </div>
+                    </div>
+
+                    <div class="gh-editor-pane">
+                        <div class="gh-editor-head">
+                            <h3>Review &amp; Edit Before Adding</h3>
+                            <label id="gh-keep-toggle-label" class="checkbox-label">
+                                <input id="gh-keep-active-checkbox" type="checkbox" disabled />
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span>Keep Project</span>
+                            </label>
+                        </div>
+                        <div id="gh-locked-banner" class="alert-warn hidden">
+                            Already in <code>projects.json</code> &mdash; importing again is disabled.
+                        </div>
+
+                        <div id="gh-editor-fields" class="gh-editor-fields">
+                            <div class="field">
+                                <label for="gh-f-name">Project Name *</label>
+                                <input id="gh-f-name" type="text" disabled />
+                            </div>
+                            <div class="field">
+                                <label for="gh-f-desc">Description</label>
+                                <textarea id="gh-f-desc" rows="3" disabled></textarea>
+                            </div>
+                            <div class="field-group">
+                                <label class="checkbox-label">
+                                    <input id="gh-f-on-git" type="checkbox" disabled />
+                                    <span class="checkbox-box" aria-hidden="true"></span>
+                                    <span>Hosted on GitHub</span>
+                                </label>
+                                <input id="gh-f-git-url" type="url" disabled />
+                            </div>
+                            <div class="field-group">
+                                <label class="checkbox-label">
+                                    <input id="gh-f-is-deployed" type="checkbox" disabled />
+                                    <span class="checkbox-box" aria-hidden="true"></span>
+                                    <span>Deployed Live</span>
+                                </label>
+                                <input id="gh-f-deploy-url" type="url" disabled />
+                            </div>
+                            <div class="field">
+                                <label for="gh-f-icon-url">Icon URL</label>
+                                <input id="gh-f-icon-url" type="url" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer gh-footer">
+                <span id="gh-keep-summary" class="gh-summary">0 new project(s) marked to keep</span>
+                <div class="gh-footer-btns">
+                    <button class="btn btn-secondary" type="button" data-close-modal="github-modal">Cancel</button>
+                    <button id="gh-import-submit-btn" class="btn btn-primary" type="button" disabled>Add Kept Projects</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h2 id="confirm-title">Confirm Action</h2>
+                <button class="icon-btn" type="button" data-close-modal="confirm-modal" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message" class="confirm-msg"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-close-modal="confirm-modal">Cancel</button>
+                <button id="confirm-proceed-btn" class="btn btn-danger" type="button">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
