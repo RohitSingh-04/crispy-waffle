@@ -15,7 +15,7 @@
         "project-name": "rsos-onclite",
         "desc": "Pre-rooted, self-provisioning LineageOS-based Android 12 firmware for Xiaomi Redmi Y3 (onclite) with zero-touch Magisk setup, custom system apps, and OrangeFox Recovery.",
         "on-git": true,
-        "is_deployed": true,
+        "is_deployed": false,
         "git_url": "https://github.com/RohitSingh-04/rsos-onclite",
         "deployement_url": "",
         "icon_url": "https://github.com/RohitSingh-04/crispy-waffle/blob/main/assets/img/rsos-logo.png",
