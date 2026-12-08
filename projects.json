@@ -95,7 +95,7 @@
         "is_deployed": false,
         "git_url": "https://github.com/RohitSingh-04/mux-pilot",
         "deployement_url": "",
-        "icon_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/mux-pilot/blob/main/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
         "is_archived": false
     },
     {
@@ -106,7 +106,7 @@
         "is_deployed": false,
         "git_url": "https://github.com/RohitSingh-04/Battery-Manager",
         "deployement_url": "",
-        "icon_url": "",
+        "icon_url": "https://github.com/RohitSingh-04/Battery-Manager/blob/main/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
         "is_archived": false
     },
     {
